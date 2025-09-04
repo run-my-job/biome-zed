@@ -2,7 +2,7 @@ name: Needs reproduction
 
 on:
   issues:
-    types: [ labeled ]
+    types: [labeled]
 
 permissions:
   issues: write
@@ -10,11 +10,13 @@ permissions:
 jobs:
   reply-labeled:
     if: github.repository == 'biomejs/biome-zed'
-    runs-on: depot-ubuntu-24.04-arm-small
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Remove triaging label
-        if: contains(github.event.issue.labels.*.name, 'bug confirmed') && contains(github.event.issue.labels.*.name, 'needs triage')
-        uses: actions-cool/issues-helper@a610082f8ac0cf03e357eb8dd0d5e2ba075e017e # v3.6.0
+        if: contains(github.event.issue.labels.*.name, 'bug confirmed') && 
+          contains(github.event.issue.labels.*.name, 'needs triage')
+        uses: 
+          actions-cool/issues-helper@a610082f8ac0cf03e357eb8dd0d5e2ba075e017e     # v3.6.0
         with:
           actions: "remove-labels"
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -23,7 +25,8 @@ jobs:
 
       - name: Needs reproduction
         if: github.event.label.name == 'needs reproduction'
-        uses: actions-cool/issues-helper@a610082f8ac0cf03e357eb8dd0d5e2ba075e017e # v3.6.0
+        uses: 
+          actions-cool/issues-helper@a610082f8ac0cf03e357eb8dd0d5e2ba075e017e     # v3.6.0
         with:
           actions: "create-comment, remove-labels"
           token: ${{ secrets.GITHUB_TOKEN }}
